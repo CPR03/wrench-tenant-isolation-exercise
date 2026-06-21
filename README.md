@@ -50,13 +50,15 @@ is the isolation actually safe?
 That's it. No global Postgres needed — the database runs in Docker on port **55432**, so it
 won't collide with anything you already run on 5432.
 
-### 1. Fork, then clone YOUR fork
+### 1. Get the code
 
-Click **Fork** at the top-right of this repo on GitHub, then:
+We've shared a **private repo** with your GitHub account and added you as a collaborator —
+**accept the invite** (check your email or github.com/notifications), then clone it and work
+on a branch:
 
 ```bash
-git clone https://github.com/<your-username>/wrench-tenant-isolation-exercise.git
-cd wrench-tenant-isolation-exercise
+git clone https://github.com/<owner>/<your-exercise-repo>.git
+cd <your-exercise-repo>
 git checkout -b fix/tenant-isolation        # do your work on a branch
 ```
 
@@ -87,7 +89,7 @@ git commit -m "Fix tenant isolation"
 git push -u origin fix/tenant-isolation
 ```
 
-Then open a pull request on your fork (GitHub will prompt you), fill in the PR description
+Then open a pull request (GitHub will prompt you after the push), fill in the PR description
 as described below, and send us the **PR link + your screen recording**.
 
 ### Resetting the database
@@ -112,10 +114,14 @@ docker compose down -v && docker compose up -d
 
 ## What to submit — BOTH of these
 
-1. **A pull request** (on your fork) containing your fix. In the PR description, write:
+1. **A pull request** containing your fix — and **treat the PR description like one you'd
+   open on our team.** A clear, well-structured write-up is part of what we're assessing:
+   reviewing changes is the core of this role, so how you *communicate* a fix matters as much
+   as the fix. Walk a reviewer through:
    - **Your verdict on the committed isolation** — would you ship it as-is? Why / why not?
-   - **What you changed and why it's safe now.**
-   - **How you proved it** (what the test demonstrates).
+   - **The bug(s) and the root cause** — what they were, and what actually made it unsafe.
+   - **Your fix and why it's safe now** — including *which layer* you fixed it at.
+   - **How you proved it** — what the tests demonstrate, and how they fail closed.
    - **One design question:** the app connects to Postgres as the role that *owns* these
      tables. Is that the right choice for tenant isolation? If not, what would you change,
      and why? (A few sentences is fine — we're after your reasoning.)
