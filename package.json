@@ -1,0 +1,19 @@
+{
+  "name": "wrench-tenant-isolation-exercise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WrenchEngine senior-engineer take-home: review and fix tenant isolation.",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "test": "node --import tsx --test test/isolation.test.ts"
+  },
+  "dependencies": {
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}
